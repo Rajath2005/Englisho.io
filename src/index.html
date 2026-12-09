@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EnglishO - Next-Gen AI Learning</title>
+    <title>EnglishO - English Learning</title>
     <link rel="stylesheet" href="~/src/styles/global.css">
     <style>
         /* Landing Page Specific */
@@ -69,23 +69,10 @@
             text-shadow: 0 4px 20px rgba(0,0,0,0.2);
         }
 
-        .floating-card {
-            position: absolute;
-            background: var(--clr-surface);
-            padding: var(--space-md);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-xl);
-            border: 1px solid var(--clr-border);
-            z-index: 3;
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            font-weight: 600;
-            animation: float 5s ease-in-out infinite alternate;
-        }
 
-        .card-1 { top: 20%; left: 10%; animation-delay: 0s; }
-        .card-2 { bottom: 20%; right: 10%; animation-delay: -2s; }
+
+
+
 
         @keyframes float {
             0% { transform: translateY(0px) rotateX(5deg) rotateY(0deg); }
@@ -152,8 +139,8 @@
         <!-- Hero Section -->
         <section class="split-hero animate-fade-up">
             <div class="hero-text">
-                <h1 class="hero-title">Master English with <br><span class="text-gradient">AI Intelligence.</span></h1>
-                <p class="hero-subtitle">Experience a handcrafted learning journey. Adaptive quizzes, AI-powered speech analysis, and real-time vocabulary mastery.</p>
+                <h1 class="hero-title">Build your <br><span class="text-gradient">English vocabulary.</span></h1>
+                <p class="hero-subtitle">Learn with illustrated alphabet lessons, short quizzes, and an English dictionary.</p>
                 <div class="flex gap-md">
                     <a href="~/src/pages/core/role-select.html" class="btn btn-primary">Start Learning Free</a>
                     <a href="~/src/pages/core/dictionary.html" class="btn btn-outline">Explore Dictionary</a>
@@ -162,12 +149,6 @@
             
             <div class="hero-art">
                 <div class="glass-orb"></div>
-                <div class="floating-card card-1">
-                    <span style="font-size: 1.5rem;">🎯</span> 98% Accuracy
-                </div>
-                <div class="floating-card card-2">
-                    <span style="font-size: 1.5rem;">🔥</span> 12 Day Streak!
-                </div>
             </div>
         </section>
 
@@ -179,18 +160,18 @@
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">🎙️</div>
-                    <h3 style="margin-bottom: 0.5rem;">Speech Analysis</h3>
-                    <p class="text-muted" style="font-size: 0.95rem;">Real-time pronunciation feedback using our advanced web-native speech recognition engine.</p>
+                    <h3 style="margin-bottom: 0.5rem;">Speech Transcription</h3>
+                    <p class="text-muted" style="font-size: 0.95rem;">See your spoken words transcribed in supported browsers.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧠</div>
-                    <h3 style="margin-bottom: 0.5rem;">AI Dictionary</h3>
+                    <h3 style="margin-bottom: 0.5rem;">English Dictionary</h3>
                     <p class="text-muted" style="font-size: 0.95rem;">Instantly retrieve definitions, phonetics, and contextual examples in a beautiful interface.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🎮</div>
                     <h3 style="margin-bottom: 0.5rem;">Gamified Learning</h3>
-                    <p class="text-muted" style="font-size: 0.95rem;">Stay motivated with XP, streaks, and adaptive quizzes that adjust to your learning pace.</p>
+                    <p class="text-muted" style="font-size: 0.95rem;">Practice with short quizzes and follow your progress with XP and daily streaks.</p>
                 </div>
             </div>
         </section>

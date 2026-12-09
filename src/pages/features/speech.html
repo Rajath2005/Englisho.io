@@ -99,23 +99,6 @@
             box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         }
 
-        .mock-confidence {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: var(--clr-success);
-            color: white;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        .transcript-box.active .mock-confidence {
-            opacity: 1;
-        }
-
     </style>
 </head>
 <body class="flex-col min-h-screen">
@@ -129,16 +112,16 @@
         <div class="recording-workspace">
             
             <div class="mic-container">
-                <button class="mic-btn" id="start-btn" onclick="startConverting();">
+                <button class="mic-btn" id="start-btn" type="button" aria-label="Start transcription">
                     🎙️
                 </button>
                 <div class="mic-ring"></div>
             </div>
 
-            <h2 class="text-muted" style="margin-bottom: 2rem; font-weight: 500; font-size: 1.25rem;">Click the microphone to start transcribing.</h2>
+            <h2 class="text-muted" style="margin-bottom: 2rem; font-weight: 500; font-size: 1.25rem;">Speech transcription</h2>
 
             <div class="transcript-box" id="transcript-box">
-                <div class="mock-confidence">AI Confidence: High</div>
+                <p id="speech-status" class="text-muted text-sm" role="status">Select the microphone to start.</p>
                 <div id="result" style="min-height: 150px;">
                     <!-- Transcribed text goes here -->
                     <span style="color: var(--clr-text-muted); opacity: 0.5;">Transcription will appear here in real-time...</span>
@@ -149,56 +132,7 @@
 
     </main>
 
-    <script>
-        var result = document.getElementById('result');
-        var btn = document.getElementById('start-btn');
-        var box = document.getElementById('transcript-box');
-  
-        function startConverting() {
-            btn.classList.add('recording');
-            box.classList.add('active');
-            
-            if ('webkitSpeechRecognition' in window) {
-                var speechRecognizer = new webkitSpeechRecognition();
-                speechRecognizer.continuous = true;
-                speechRecognizer.interimResults = true;
-                speechRecognizer.lang = 'en-US';
-                speechRecognizer.start();
-
-                var finalTranscripts = '';
-                
-                // Clear initial placeholder
-                result.innerHTML = '';
-
-                speechRecognizer.onresult = function(event) {
-                    var interimTranscripts = '';
-                    for (var i = event.resultIndex; i < event.results.length; i++) {
-                        var transcript = event.results[i][0].transcript;
-                        transcript = transcript.replace("\n", "<br>");
-                        if (event.results[i].isFinal) {
-                            finalTranscripts += transcript;
-                        } else {
-                            interimTranscripts += transcript;
-                        }
-                    }
-                    result.innerHTML = finalTranscripts + '<span style="color: var(--clr-primary);">' + interimTranscripts + '</span>';
-                };
-                
-                speechRecognizer.onend = function() {
-                    btn.classList.remove('recording');
-                    box.classList.remove('active');
-                };
-                
-                speechRecognizer.onerror = function(event) {
-                    console.error("Speech error", event);
-                    btn.classList.remove('recording');
-                    box.classList.remove('active');
-                };
-            } else {
-                result.innerHTML = '<span style="color: var(--clr-danger);">Your browser is not supported. Please use Google Chrome!</span>';
-            }
-        }
-    </script>
+    <script type="module" src="~/src/scripts/pages/speech.js"></script>
 <script type="module" src="~/src/scripts/components/Navbar.js"></script>
     <script type="module" src="~/src/scripts/components/Footer.js"></script>
 </body>
