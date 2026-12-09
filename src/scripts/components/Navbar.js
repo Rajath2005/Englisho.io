@@ -12,7 +12,7 @@ class Navbar extends HTMLElement {
 
         if (user) {
             authSection = `
-                <a href="${root}pages/features/dashboard.html" class="nav-link" style="margin-right: 1rem; font-weight: 700; color: var(--clr-primary);">Hi, ${user.name}</a>
+                <a href="${root}pages/features/dashboard.html" class="nav-link" style="margin-right: 1rem; font-weight: 700; color: var(--clr-primary);" id="dashboard-link"></a>
                 <button id="logoutBtn" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Log Out</button>
             `;
         }
@@ -34,6 +34,9 @@ class Navbar extends HTMLElement {
                 </div>
             </nav>
         `;
+
+        const dashboardLink = this.querySelector('#dashboard-link');
+        if (dashboardLink) dashboardLink.textContent = `Hi, ${user.name}`;
 
         const logoutBtn = this.querySelector('#logoutBtn');
         if (logoutBtn) {

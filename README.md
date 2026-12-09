@@ -22,7 +22,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 ### Installation
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Rithesh0115/Englisho.io.git
+   git clone https://github.com/Rajath2005/Englisho.io.git
    cd Englisho.io
    ```
 2. **Install dependencies:**
@@ -42,7 +42,7 @@ To create a minimized, production-ready build of the application:
 ```bash
 npm run build
 ```
-*This will output the optimized files into the `dist/` folder, ready for deployment.*
+*This will output the optimized files into the `build/` folder, ready for deployment.*
 
 ## 🛠️ Technologies Used
 - **Core:** HTML5, CSS3, Vanilla JavaScript (ES6 Modules)

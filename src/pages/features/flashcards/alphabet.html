@@ -31,7 +31,7 @@
             border-radius: var(--radius-lg);
         }
 
-        .flashcard-scene:hover .flashcard {
+        .flashcard-scene.is-flipped .flashcard {
             transform: rotateY(180deg);
         }
 
@@ -47,6 +47,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .flashcard-front {
+            padding: 0;
         }
 
         .flashcard-front img {
@@ -85,7 +89,7 @@
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .flashcard-scene:hover .badge-xp {
+        .flashcard-scene.is-flipped .badge-xp {
             transform: scale(1);
         }
     </style>
@@ -100,7 +104,7 @@
         
         <div class="text-center mb-lg">
             <h1 style="font-size: 2.5rem; color: var(--clr-text); margin-bottom: 0.5rem;">Visual Alphabet</h1>
-            <p class="text-muted">Hover over cards to flip them and earn XP.</p>
+            <p class="text-muted">Flip a card to reveal its word and earn XP.</p>
         </div>
 
         <div id="flashcard-container" class="flashcard-grid">
@@ -111,59 +115,7 @@
 
     <englisho-footer></englisho-footer>
 
-    <script type="module">
-        import { GamificationService } from '~/src/scripts/services/GamificationService.js';
-        import curriculumData from '~/src/data/curriculum.json';
-        import { imageMap } from '~/src/data/images.js';
-        
-        const container = document.getElementById('flashcard-container');
-        // Shuffle the flashcards array randomly as requested
-        const flashcards = [...curriculumData.flashcards].sort(() => Math.random() - 0.5);
-        
-        flashcards.forEach((item, i) => {
-            const scene = document.createElement('div');
-            scene.className = 'flashcard-scene animate-fade-up';
-            scene.style.animationDelay = `${(i % 10) * 0.05}s`;
-            
-            const card = document.createElement('div');
-            card.className = 'flashcard';
-
-            const xpBadge = document.createElement('div');
-            xpBadge.className = 'badge-xp';
-            xpBadge.innerText = '+5 XP';
-            scene.appendChild(xpBadge);
-
-            const front = document.createElement('div');
-            front.className = 'flashcard-face flashcard-front';
-            const img = document.createElement('img');
-            img.src = imageMap[item.image] || imageMap.logo;
-            img.alt = item.word;
-            img.loading = "lazy";
-            img.onerror = function() {
-                this.src = imageMap.logo;
-            };
-            front.appendChild(img);
-
-            const back = document.createElement('div');
-            back.className = 'flashcard-face flashcard-back';
-            back.innerHTML = `<h2>${item.letter}</h2>
-                              <p style="font-size:1.2rem; font-weight: 600; margin-bottom: 0.5rem;">${item.word}</p>
-                              <button class="btn btn-outline" 
-                                onclick="event.stopPropagation(); window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance('${item.word}'));"
-                                style="border-radius: var(--radius-full); padding: 0.25rem 1rem;">🔊 Listen</button>`;
-
-            card.appendChild(front);
-            card.appendChild(back);
-            scene.appendChild(card);
-            container.appendChild(scene);
-
-            // Gamification hook
-            scene.addEventListener('mouseenter', function onHover() {
-                GamificationService.addXP(5);
-                scene.removeEventListener('mouseenter', onHover); // Award XP only once per session
-            });
-        });
-    </script>
+    <script type="module" src="~/src/scripts/pages/alphabet.js"></script>
     <script type="module" src="~/src/scripts/components/Navbar.js"></script>
     <script type="module" src="~/src/scripts/components/Footer.js"></script>
 </body>

@@ -11,70 +11,62 @@ const meaningEl = document.getElementById("meaning");
 const exampleEl = document.getElementById("example");
 const audioEl = document.getElementById("audio");
 const audioGroupEl = document.getElementById("audio-group");
-const historyListEl = document.getElementById("history-list");   // Fix #1: element now exists in HTML
-const historyPanelEl = document.getElementById("history-panel"); // Fix #1: show panel once history exists
+const historyListEl = document.getElementById("history-list");
+const historyPanelEl = document.getElementById("history-panel");
 const speakBtn = document.getElementById("speak-btn");
 
-let searchHistory = [];
+const searchContainer = document.querySelector('.ai-search-container');
+const searchHistory = [];
+let latestSearch = 0;
 
 async function handleSearch(word) {
-  if (!word.trim()) return;
+  if (!word) return;
+  const search = ++latestSearch;
+  searchContainer.style.marginTop = '2rem';
+  searchContainer.querySelector('h1').style.display = 'none';
+  searchContainer.querySelector('p.text-muted').style.display = 'none';
+  audioEl.pause();
+  audioEl.removeAttribute('src');
+  audioEl.load();
+  audioGroupEl.style.display = 'none';
+  meaningContainerEl.style.display = 'none';
+  infoTextEl.style.display = 'block';
+  infoTextEl.textContent = `Searching for “${word}”…`;
+
   try {
-    // Show loading state
-    infoTextEl.style.display = "block";
-    meaningContainerEl.style.display = "none";
-    infoTextEl.innerHTML = `<p>Searching the meaning of <strong>"${word}"</strong>...</p>`;
-    
-    const result = await fetchDictionaryData(word);
+    const entries = await fetchDictionaryData(word);
+    if (search !== latestSearch) return;
 
-    if (result.title) {
-      // Word not found
-      meaningContainerEl.style.display = "block";
-      infoTextEl.style.display = "none";
-      titleEl.innerText = word;
-      if (phoneticEl) phoneticEl.innerText = '';
-      if (partOfSpeechEl) partOfSpeechEl.innerText = '';
-      meaningEl.innerText = "No definition found for this word.";
-      exampleEl.innerText = "Try checking the spelling and searching again.";
-      audioGroupEl.style.display = "none";
-      speakBtn.style.display = "none";
-    } else {
-      // Success
-      infoTextEl.style.display = "none";
-      meaningContainerEl.style.display = "block";
-      speakBtn.style.display = "flex";
-      
-      titleEl.innerText = result[0].word;
+    const entry = entries?.[0];
+    const meaning = entry?.meanings?.[0];
+    const definition = meaning?.definitions?.[0];
+    titleEl.textContent = entry?.word || word;
+    phoneticEl.textContent = entry?.phonetic || entry?.phonetics?.find(p => p.text)?.text || '';
+    partOfSpeechEl.textContent = meaning?.partOfSpeech || '';
+    meaningEl.textContent = definition?.definition || 'No definition found for this word.';
+    exampleEl.textContent = definition?.example ? `“${definition.example}”` :
+      definition ? 'No example available.' : 'Try checking the spelling and searching again.';
+    speakBtn.style.display = definition && 'speechSynthesis' in window ? 'flex' : 'none';
 
-      // Update phonetic tag
-      const phonetic = result[0].phonetic || (result[0].phonetics?.find(p => p.text)?.text) || '';
-      if (phoneticEl) phoneticEl.innerText = phonetic;
-
-      // Update part of speech tag
-      const pos = result[0].meanings?.[0]?.partOfSpeech || '';
-      if (partOfSpeechEl) partOfSpeechEl.innerText = pos;
-
-      meaningEl.innerText = result[0].meanings[0].definitions[0].definition;
-      
-      const example = result[0].meanings[0].definitions[0].example;
-      exampleEl.innerText = example ? `"${example}"` : "No example available.";
-
-      // Find audio
-      const phonetics = result[0].phonetics.find(p => p.audio);
-      if (phonetics && phonetics.audio) {
-        audioEl.src = phonetics.audio;
-        audioGroupEl.style.display = "block";
-      } else {
-        audioGroupEl.style.display = "none";
-      }
+    const audio = entry?.phonetics?.find(p => p.audio)?.audio;
+    if (audio) {
+      audioEl.src = audio;
+      audioGroupEl.style.display = 'block';
     }
+
+    infoTextEl.style.display = 'none';
+    meaningContainerEl.style.display = 'block';
     addToHistory(word);
   } catch (error) {
+    if (search !== latestSearch) return;
     console.error(error);
-    infoTextEl.innerHTML = `<p style="color: var(--clr-danger);">Network error — please check your connection and try again.</p>`;
-    infoTextEl.style.display = "block";
+    infoTextEl.textContent = 'Could not reach the dictionary. Try again in a moment.';
   }
 }
+
+audioEl.addEventListener('error', () => {
+  audioGroupEl.style.display = 'none';
+});
 
 function addToHistory(word) {
   const normalised = word.toLowerCase().trim();
