@@ -14,6 +14,15 @@ export const SessionManager = {
     }
 };
 
+export function profileStorageKey(prefix) {
+    const user = SessionManager.getUser();
+    if (!user) return prefix;
+    const identity = user.email
+        ? ['parent', user.email.trim().toLowerCase()]
+        : [user.role, user.name.trim().toLowerCase(), String(user.age ?? '')];
+    return prefix + ':' + JSON.stringify(identity);
+}
+
 export function getRootPath() {
     const path = window.location.pathname;
     if (path.includes('/pages/features/flashcards/')) return '../../../';

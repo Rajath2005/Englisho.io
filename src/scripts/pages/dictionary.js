@@ -1,4 +1,5 @@
 import { fetchDictionaryData } from '../services/dictionaryApi.js';
+import { WordbookService } from '../services/WordbookService.js';
 import { speakText } from '../utils/tts.js';
 
 const inputEl = document.getElementById("input");
@@ -15,6 +16,30 @@ const historyListEl = document.getElementById("history-list");
 const historyPanelEl = document.getElementById("history-panel");
 const speakBtn = document.getElementById("speak-btn");
 
+const saveButton = document.getElementById('save-word');
+const saveStatus = document.getElementById('save-word-status');
+let currentWord;
+
+function refreshSaveButton() {
+  const saved = currentWord && WordbookService.has(currentWord.word);
+  saveButton.hidden = !currentWord;
+  saveButton.disabled = Boolean(saved);
+  saveButton.textContent = saved ? 'Saved to Wordbook' : 'Save word';
+}
+
+saveButton.addEventListener('click', () => {
+  if (!currentWord) return;
+  try {
+    WordbookService.save(currentWord);
+    refreshSaveButton();
+    saveStatus.textContent = `Saved “${currentWord.word}” to your Wordbook.`;
+  } catch {
+    saveStatus.textContent = 'Could not save this word. Check that browser storage is available.';
+  }
+});
+
+window.addEventListener('pageshow', refreshSaveButton);
+
 const searchContainer = document.querySelector('.ai-search-container');
 const searchHistory = [];
 let latestSearch = 0;
@@ -22,6 +47,9 @@ let latestSearch = 0;
 async function handleSearch(word) {
   if (!word) return;
   const search = ++latestSearch;
+  currentWord = undefined;
+  saveStatus.textContent = '';
+  refreshSaveButton();
   searchContainer.style.marginTop = '2rem';
   searchContainer.querySelector('h1').style.display = 'none';
   searchContainer.querySelector('p.text-muted').style.display = 'none';
@@ -46,6 +74,16 @@ async function handleSearch(word) {
     meaningEl.textContent = definition?.definition || 'No definition found for this word.';
     exampleEl.textContent = definition?.example ? `“${definition.example}”` :
       definition ? 'No example available.' : 'Try checking the spelling and searching again.';
+    if (definition?.definition) {
+      currentWord = {
+        word: titleEl.textContent,
+        definition: definition.definition,
+        example: definition.example ?? '',
+        phonetic: phoneticEl.textContent,
+        partOfSpeech: partOfSpeechEl.textContent
+      };
+      refreshSaveButton();
+    }
     speakBtn.style.display = definition && 'speechSynthesis' in window ? 'flex' : 'none';
 
     const audio = entry?.phonetics?.find(p => p.audio)?.audio;
@@ -95,10 +133,9 @@ function renderHistory() {
   });
 }
 
-inputEl.addEventListener("keyup", (e) => {
-  if (e.target.value && e.key === "Enter") {
-    handleSearch(e.target.value.trim());
-  }
+document.getElementById('dictionary-search').addEventListener('submit', event => {
+  event.preventDefault();
+  handleSearch(inputEl.value.trim());
 });
 
 speakBtn.addEventListener("click", () => {

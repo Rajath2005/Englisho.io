@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wordbook - EnglishO</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
+    <style>
+        .wordbook { max-width: 850px; }
+        .wordbook [hidden] { display: none; }
+        .wordbook-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+        .saved-words { list-style: none; padding: 0; display: grid; gap: .85rem; }
+        .saved-words li, #practice-definition { overflow-wrap: anywhere; }
+    </style>
+</head>
+<body class="flex-col min-h-screen">
+    <div class="mesh-bg"></div>
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl wordbook">
+        <h1 class="mb-sm">Wordbook</h1>
+        <p class="text-muted mb-lg">Save words from the dictionary and practice recalling them from their definitions.</p>
+        <section id="wordbook-list" aria-label="Saved words">
+            <div class="wordbook-actions mb-lg">
+                <a class="btn btn-outline" href="~/src/pages/core/dictionary.html">Open dictionary</a>
+                <button id="start-practice" class="btn btn-primary" type="button" hidden>Practice words</button>
+            </div>
+            <label for="wordbook-filter" id="wordbook-filter-label">Filter saved words</label>
+            <input id="wordbook-filter" class="input-field mb-md" type="search" autocomplete="off">
+            <p id="wordbook-status" class="text-muted mb-md" role="status"></p>
+            <ul id="saved-words" class="saved-words"></ul>
+        </section>
+        <section id="wordbook-practice" class="card p-lg" aria-labelledby="practice-title" hidden>
+            <p id="practice-step" class="text-muted mb-sm"></p>
+            <h2 id="practice-title" tabindex="-1">Recall the word</h2>
+            <p id="practice-definition" class="my-md"></p>
+            <form id="practice-form">
+                <label for="practice-answer">Your answer</label>
+                <input id="practice-answer" class="input-field mb-md" type="text" autocomplete="off" spellcheck="false" required>
+                <div class="wordbook-actions">
+                    <button type="submit" class="btn btn-primary">Check answer</button>
+                    <button id="reveal-word" type="button" class="btn btn-outline">Show word</button>
+                </div>
+            </form>
+            <p id="practice-feedback" class="my-md" role="status"></p>
+            <div class="wordbook-actions">
+                <button id="next-word" type="button" class="btn btn-primary" hidden>Next word</button>
+                <button id="leave-practice" type="button" class="btn btn-outline">Back to saved words</button>
+            </div>
+        </section>
+        <template id="saved-word">
+            <li class="card p-lg">
+                <h2 class="mb-sm"></h2>
+                <p class="text-muted mb-sm" data-details></p>
+                <p data-definition></p>
+                <p class="text-muted my-md" data-example></p>
+                <div class="wordbook-actions">
+                    <button class="btn btn-outline" type="button" data-listen>Listen</button>
+                    <button class="btn btn-outline" type="button" data-remove>Remove</button>
+                </div>
+            </li>
+        </template>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/pages/wordbook.js"></script>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
+    <script type="module" src="~/src/scripts/components/Footer.js"></script>
+</body>
+</html>
