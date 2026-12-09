@@ -9,8 +9,8 @@
         /* Landing Page Specific */
         .split-hero {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: calc(100vh - 80px);
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+            min-height: min(690px, calc(100svh - 80px));
             align-items: center;
             gap: var(--space-xl);
             padding: var(--space-xl) 0;
@@ -21,7 +21,7 @@
         }
 
         .hero-title {
-            font-size: 4rem;
+            font-size: clamp(2.4rem, 5vw, 4.25rem);
             line-height: 1.1;
             margin-bottom: var(--space-md);
             letter-spacing: -0.04em;
@@ -34,51 +34,45 @@
             max-width: 480px;
         }
 
-        /* 3D Art Simulation Container */
-        .hero-art {
-            position: relative;
-            height: 600px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1000px;
-        }
+        .hero-actions { flex-wrap: wrap; }
 
-        .glass-orb {
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(79, 70, 229, 0.4), rgba(16, 185, 129, 0.4));
-            box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.8), 0 20px 40px rgba(79, 70, 229, 0.3);
-            animation: float 6s ease-in-out infinite;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+        .featured-adventure {
             position: relative;
-            z-index: 2;
-        }
-
-        .glass-orb::after {
-            content: 'A';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 8rem;
-            font-weight: 800;
+            isolation: isolate;
+            display: grid;
+            align-items: end;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 1.25rem;
+            background: #0b2728;
             color: white;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            text-decoration: none;
+            box-shadow: 0 24px 55px #12343424;
         }
 
-
-
-
-
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotateX(5deg) rotateY(0deg); }
-            50% { transform: translateY(-20px) rotateX(-5deg) rotateY(10deg); }
-            100% { transform: translateY(0px) rotateX(5deg) rotateY(0deg); }
+        .featured-adventure img,
+        .featured-adventure::after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
         }
+
+        .featured-adventure img {
+            z-index: -2;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .featured-adventure::after {
+            z-index: -1;
+            content: '';
+            background: linear-gradient(0deg, #071c1dec 0%, #071c1d8a 43%, transparent 79%);
+        }
+
+        .featured-adventure div { padding: clamp(1rem, 3vw, 2rem); text-align: left; }
+        .featured-adventure h2 { color: white; font: 700 clamp(1.6rem, 4vw, 2.6rem)/1.04 Georgia, serif; }
+        .featured-adventure p { margin: .45rem 0; color: #f9d689; font-weight: 700; }
 
         /* Features Grid */
         .features-section {
@@ -122,10 +116,10 @@
         }
 
         @media (max-width: 900px) {
-            .split-hero { grid-template-columns: 1fr; text-align: center; padding-top: var(--space-xl); }
+            .split-hero { grid-template-columns: 1fr; min-height: 0; text-align: center; padding-top: var(--space-xl); }
             .hero-text { padding-right: 0; }
             .hero-subtitle { margin: 0 auto var(--space-lg); }
-            .flex { justify-content: center; }
+            .hero-actions { justify-content: center; }
             .features-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -140,16 +134,20 @@
         <section class="split-hero animate-fade-up">
             <div class="hero-text">
                 <h1 class="hero-title">Build your <br><span class="text-gradient">English vocabulary.</span></h1>
-                <p class="hero-subtitle">Learn with illustrated alphabet lessons, short quizzes, and an English dictionary.</p>
-                <div class="flex gap-md">
+                <p class="hero-subtitle">Learn English through short lessons, story adventures, and daily word games.</p>
+                <div class="flex gap-md hero-actions">
                     <a href="~/src/pages/core/role-select.html" class="btn btn-primary">Start Learning Free</a>
                     <a href="~/src/pages/core/dictionary.html" class="btn btn-outline">Explore Dictionary</a>
                 </div>
             </div>
             
-            <div class="hero-art">
-                <div class="glass-orb"></div>
-            </div>
+            <a class="featured-adventure" href="~/src/pages/features/adventure.html">
+                <img src="~/src/assets/images/adventure/harbor.webp" alt="" width="1440" height="960" fetchpriority="high">
+                <div>
+                    <h2>The Lantern at Low Tide</h2>
+                    <p>Play the adventure →</p>
+                </div>
+            </a>
         </section>
 
         <!-- Features Section -->

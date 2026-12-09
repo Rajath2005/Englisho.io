@@ -1,3 +1,4 @@
+import { chapters, getAdventure } from '../services/AdventureService.js';
 import { SessionManager } from '../services/SessionManager.js';
 import { GamificationService } from '../services/GamificationService.js';
 import { WordbookService } from '../services/WordbookService.js';
@@ -8,9 +9,25 @@ function updateWordbookLink() {
     document.getElementById('dashboard-wordbook').textContent = due ? `Open Wordbook (${due} due)` : 'Open Wordbook';
 }
 
+const adventureLink = document.getElementById('dashboard-adventure');
+const adventureHref = adventureLink.href;
+const adventureStatus = document.getElementById('dashboard-adventure-status');
+const adventureIntro = adventureStatus.textContent;
+
+function updateAdventureLink() {
+    const adventure = getAdventure();
+    const completed = chapters.filter(chapter => adventure.completed[chapter.id]).length;
+    const active = chapters.find(chapter => adventure.runs[chapter.id]);
+    adventureStatus.textContent = completed || active ? `${completed} of ${chapters.length} chapters complete` : adventureIntro;
+    adventureLink.href = active ? `${adventureHref}?chapter=${active.id}` : adventureHref;
+    adventureLink.textContent = active ? 'Resume Adventure' : 'Open Adventure';
+}
+
 window.addEventListener('pageshow', updateWordbookLink);
+window.addEventListener('pageshow', updateAdventureLink);
 document.addEventListener('DOMContentLoaded', () => {
     updateWordbookLink();
+    updateAdventureLink();
     const user = SessionManager.getUser();
     if (user) {
         document.getElementById('welcome-message').innerText = `Welcome back, ${user.name}!`;
