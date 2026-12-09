@@ -309,6 +309,18 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 8px;
 }
 
+.nav-profile {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nav-profile .nav-link {
+    overflow-wrap: anywhere;
+}
+
 .nav-links {
     display: flex;
     gap: 2rem;
@@ -324,6 +336,31 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-link:hover {
     color: var(--clr-text);
+}
+
+@media (max-width: 760px) {
+    .nav-bar {
+        position: static;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .65rem 1rem;
+        padding: .75rem 1rem;
+    }
+
+    .nav-links {
+        order: 1;
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        gap: .4rem 1rem;
+    }
+
+    .nav-profile { gap: .45rem .65rem; }
+
+    .footer-modern > .container,
+    .footer-modern > .container > div {
+        flex-wrap: wrap;
+        gap: .75rem;
+    }
 }
 
 /* =========================================
