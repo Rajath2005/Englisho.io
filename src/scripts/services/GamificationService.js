@@ -1,13 +1,4 @@
-import { SessionManager } from './SessionManager.js';
-
-function storageKey() {
-    const user = SessionManager.getUser();
-    if (!user) return 'englisho_stats';
-    const identity = user.email
-        ? ['parent', user.email.trim().toLowerCase()]
-        : [user.role, user.name.trim().toLowerCase(), String(user.age ?? '')];
-    return 'englisho_stats:' + JSON.stringify(identity);
-}
+import { profileStorageKey } from './SessionManager.js';
 
 export function dateKey(daysAgo = 0) {
     const date = new Date();
@@ -34,7 +25,7 @@ function recordActivity(stats, xp, lesson = false, today = dateKey()) {
 
 export const GamificationService = {
     getStats() {
-        const stats = readStats(storageKey());
+        const stats = readStats(profileStorageKey('englisho_stats'));
         let offset = stats.activity[dateKey()] ? 0 : 1;
         let streak = 0;
         while (stats.activity[dateKey(offset)]) {
@@ -57,7 +48,7 @@ export const GamificationService = {
     },
 
     addXP(amount) {
-        const key = storageKey();
+        const key = profileStorageKey('englisho_stats');
         const stats = readStats(key);
         recordActivity(stats, amount);
         localStorage.setItem(key, JSON.stringify(stats));
@@ -65,7 +56,7 @@ export const GamificationService = {
     },
 
     completeLesson(id, score, total, missed) {
-        const key = storageKey();
+        const key = profileStorageKey('englisho_stats');
         const stats = readStats(key);
         const previous = stats.lessons[id];
         const earned = previous ? 0 : score * 5;
@@ -78,7 +69,7 @@ export const GamificationService = {
     },
 
     completeArcade(day, score) {
-        const key = storageKey();
+        const key = profileStorageKey('englisho_stats');
         const stats = readStats(key);
         const previous = stats.activity[day]?.arcadeBest ?? 0;
         const best = Math.max(previous, score);
@@ -90,7 +81,7 @@ export const GamificationService = {
     },
 
     saveReview(id, mastered) {
-        const key = storageKey();
+        const key = profileStorageKey('englisho_stats');
         const stats = readStats(key);
         const result = stats.lessons[id];
         if (!result?.missed?.length) return;

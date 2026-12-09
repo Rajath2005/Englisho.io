@@ -20,7 +20,7 @@
 
         .ai-search-bar input {
             width: 100%;
-            padding: 1.25rem 3rem 1.25rem 1.5rem;
+            padding: 1.25rem 6.5rem 1.25rem 1.5rem;
             font-size: 1.25rem;
             border-radius: var(--radius-full);
             border: 1px solid var(--clr-border);
@@ -35,15 +35,14 @@
             border-color: var(--clr-primary);
         }
 
-        .ai-search-icon {
+        .ai-search-submit {
             position: absolute;
-            right: 1.5rem;
+            right: .6rem;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--clr-primary);
-            font-size: 1.5rem;
-            pointer-events: none;
         }
+
+        .result-card [hidden] { display: none; }
 
         /* Results UI */
         .ai-results {
@@ -157,21 +156,23 @@
             <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">What do you want to know?</h1>
             <p class="text-muted">Look up definitions, examples, and pronunciations.</p>
             
-            <div class="ai-search-bar">
-                <input type="text" id="input" placeholder="Ask anything (e.g., 'serendipity')">
-                <div class="ai-search-icon">✨</div>
-            </div>
+            <form class="ai-search-bar" id="dictionary-search" role="search">
+                <input type="search" id="input" aria-label="Word to look up" placeholder="Look up a word" required>
+                <button type="submit" class="btn btn-primary ai-search-submit">Search</button>
+            </form>
 
             <div id="info-text" class="text-muted mt-lg" style="margin-top: 2rem;">
-                Press Enter to search
+                Try a word like “serendipity”.
             </div>
 
-            <!-- AI Results Area -->
+            <a href="~/src/pages/features/wordbook.html" class="btn btn-outline mt-md">Open Wordbook</a>
+
+            <!-- Dictionary result -->
             <div id="meaning-container" class="ai-results">
                 <div class="result-card">
                     <div class="result-title">
                         <span id="title">Word</span>
-                        <button id="speak-btn" class="play-btn">🔊</button>
+                        <button id="speak-btn" type="button" class="play-btn" aria-label="Read the definition">🔊</button>
                     </div>
                     <div style="margin-bottom: 1.5rem;">
                         <span class="tag" id="phonetic">/wɜːrd/</span>
@@ -179,7 +180,7 @@
                     </div>
 
                     <div class="definition-block">
-                        <strong class="text-muted" style="display: block; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;">AI Definition</strong>
+                        <strong class="text-muted" style="display: block; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;">Definition</strong>
                         <p id="meaning" style="font-size: 1.15rem; line-height: 1.6; color: var(--clr-text);">Loading definition...</p>
                     </div>
 
@@ -188,6 +189,9 @@
                         <p id="example" style="font-size: 1.1rem; font-style: italic; color: var(--clr-text-muted); padding-left: 1rem; border-left: 3px solid var(--clr-primary-light);">Example sentence...</p>
                     </div>
                     
+                    <button type="button" id="save-word" class="btn btn-outline" hidden>Save word</button>
+                    <p id="save-word-status" class="text-muted mt-sm" role="status"></p>
+
                     <div id="audio-group" style="display: none; margin-top: 1rem;">
                         <audio controls id="audio"></audio>
                     </div>
