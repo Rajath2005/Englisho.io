@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Listening Lab - EnglishO</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
+    <style>
+        .listening { max-width: 760px; }
+        .listening [hidden] { display: none; }
+        .listening-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+        .listening-packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: .8rem; list-style: none; padding: 0; }
+        .listening-sentence { font-size: clamp(1.12rem, 3vw, 1.45rem); line-height: 1.65; }
+    </style>
+</head>
+<body class="flex-col min-h-screen">
+    <div class="mesh-bg"></div>
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl listening">
+        <h1 class="mb-sm">Listening Lab</h1>
+        <p class="text-muted mb-lg">Hear a short sentence and type the word that fills the gap.</p>
+        <section id="listening-library" aria-labelledby="pack-title">
+            <h2 id="pack-title" class="mb-md" tabindex="-1">Choose a topic</h2>
+            <ul class="listening-packs" id="listening-packs"></ul>
+        </section>
+        <section id="listening-round" class="card p-lg" aria-labelledby="listening-title" hidden>
+            <p id="listening-step" class="text-muted mb-sm"></p>
+            <h2 id="listening-title" tabindex="-1">Find the missing word</h2>
+            <p id="listening-clue" class="listening-sentence my-md"></p>
+            <div class="listening-actions mb-md" id="listening-audio">
+                <button type="button" class="btn btn-primary" id="play-sentence">Play sentence</button>
+                <button type="button" class="btn btn-outline" id="play-slow">Play slowly</button>
+            </div>
+            <p id="listening-audio-status" class="text-muted mb-sm" role="status"></p>
+            <form id="listening-form">
+                <label for="listening-answer">Missing word</label>
+                <input id="listening-answer" class="input-field mb-md" type="text" autocomplete="off" spellcheck="false" required>
+                <div class="listening-actions">
+                    <button class="btn btn-primary" type="submit">Check answer</button>
+                    <button class="btn btn-outline" type="button" id="show-transcript">Show transcript</button>
+                </div>
+            </form>
+            <p id="listening-feedback" class="my-md" role="status"></p>
+            <p id="listening-transcript" class="listening-sentence mb-md" hidden></p>
+            <div class="listening-actions">
+                <button class="btn btn-primary" type="button" id="listening-next" hidden>Next sentence</button>
+                <button class="btn btn-outline" type="button" id="listening-back">Back to topics</button>
+            </div>
+        </section>
+        <template id="listening-pack">
+            <li class="card p-md">
+                <h3 class="mb-sm"></h3>
+                <p class="text-muted mb-md"></p>
+                <button class="btn btn-outline" type="button">Start</button>
+            </li>
+        </template>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/pages/listening.js"></script>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
+    <script type="module" src="~/src/scripts/components/Footer.js"></script>
+</body>
+</html>
