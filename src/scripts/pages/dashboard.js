@@ -1,9 +1,16 @@
 import { SessionManager } from '../services/SessionManager.js';
 import { GamificationService } from '../services/GamificationService.js';
-
+import { WordbookService } from '../services/WordbookService.js';
 import { lessons, nextLesson } from '../services/lessons.js';
 
+function updateWordbookLink() {
+    const due = WordbookService.getDueWords().length;
+    document.getElementById('dashboard-wordbook').textContent = due ? `Open Wordbook (${due} due)` : 'Open Wordbook';
+}
+
+window.addEventListener('pageshow', updateWordbookLink);
 document.addEventListener('DOMContentLoaded', () => {
+    updateWordbookLink();
     const user = SessionManager.getUser();
     if (user) {
         document.getElementById('welcome-message').innerText = `Welcome back, ${user.name}!`;

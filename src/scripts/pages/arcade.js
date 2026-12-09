@@ -1,6 +1,7 @@
 import { imageMap } from '../../data/images.js';
 import { dailyQuestions } from '../services/arcadeChallenge.js';
-import { GamificationService, dateKey } from '../services/GamificationService.js';
+import { GamificationService } from '../services/GamificationService.js';
+import { dateKey } from '../utils/dateKey.js';
 
 const label = document.getElementById('arcade-progress-label');
 const progress = document.getElementById('arcade-progress');

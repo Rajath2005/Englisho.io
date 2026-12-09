@@ -20,9 +20,11 @@
         <h1 class="mb-sm">Wordbook</h1>
         <p class="text-muted mb-lg">Save words from the dictionary and practice recalling them from their definitions.</p>
         <section id="wordbook-list" aria-label="Saved words">
+            <p id="wordbook-due" class="mb-md" role="status"></p>
             <div class="wordbook-actions mb-lg">
                 <a class="btn btn-outline" href="~/src/pages/core/dictionary.html">Open dictionary</a>
-                <button id="start-practice" class="btn btn-primary" type="button" hidden>Practice words</button>
+                <button id="start-review" class="btn btn-primary" type="button" hidden>Review due words</button>
+                <button id="start-practice" class="btn btn-outline" type="button" hidden>Practice words</button>
             </div>
             <label for="wordbook-filter" id="wordbook-filter-label">Filter saved words</label>
             <input id="wordbook-filter" class="input-field mb-md" type="search" autocomplete="off">
@@ -51,6 +53,7 @@
             <li class="card p-lg">
                 <h2 class="mb-sm"></h2>
                 <p class="text-muted mb-sm" data-details></p>
+                <p class="text-muted mb-sm" data-review-date></p>
                 <p data-definition></p>
                 <p class="text-muted my-md" data-example></p>
                 <div class="wordbook-actions">
