@@ -1,55 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parent Verification - EnglishO</title>
-    <link rel="stylesheet" href="~/src/styles/global.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Set Up a Learner Profile - EnglishO</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
 </head>
-<body class="flex-col min-h-screen items-center justify-center">
-
-    <div class="container fade-in-up flex-col items-center max-w-lg text-center p-xl">
-        
-        <div class="glass-panel p-xl text-center card w-full">
-            <div class="btn-icon mb-lg" style="width: 80px; height: 80px; font-size: 2rem; color: var(--clr-primary); margin: 0 auto;">
-                🛡️
-            </div>
-            
-            <h2 class="text-tertiary mb-md">Parent Verification</h2>
-            
-            <p class="text-light mb-lg" style="text-align: justify; font-size: 0.95rem; line-height: 1.8;">
-                To ensure the safety of our app, we require you to provide a facial recognition scan. This is a measure to prevent unauthorized access and protect against potential fraud. By verifying your identity, we can ensure that only authorized individuals can access the app. We kindly request your cooperation in complying with this requirement. Please confirm that you understand and agree to this measure. Thank you for your understanding and for helping us maintain a secure environment for our users.
-            </p>
-
-            <button id="ellipse" class="btn btn-primary w-full mb-md flex items-center justify-center gap-sm">
-                <span>I Understand & Continue</span>
-                <span>📸</span>
-            </button>
-
-            <button id="button" class="btn btn-outline w-full" onclick="window.location.href='../core/role-select.html'">
-                Go Back
-            </button>
-        </div>
-
-    </div>
-
-    <script>
-        var button = document.getElementById("button");
-        if (button) {
-            button.addEventListener("click", function (e) {
-                window.location.href = '../core/role-select.html';
-            });
-        }
-        
-        var ellipse = document.getElementById("ellipse");
-        if (ellipse) {
-            ellipse.addEventListener("click", function (e) {
-                window.location.href = "../auth/child-register.html";
-            });
-        }
-    </script>
-<script type="module" src="~/src/scripts/components/Navbar.js"></script>
+<body class="flex-col min-h-screen">
+    <div class="mesh-bg"></div>
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl">
+        <section class="card p-xl text-center">
+            <h1 class="mb-md">Set Up a Learner Profile</h1>
+            <p class="text-muted mb-lg">A learner profile keeps lesson results in this browser.</p>
+            <a class="btn btn-primary" href="~/src/pages/features/child-details.html">Set Up Learner Profile</a>
+            <a class="btn btn-outline" href="~/src/pages/core/role-select.html">Back to Profiles</a>
+        </section>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
     <script type="module" src="~/src/scripts/components/Footer.js"></script>
 </body>
 </html>
-

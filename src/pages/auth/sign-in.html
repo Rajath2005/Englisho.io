@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign In - EnglishO</title>
+    <title>Open Profile - EnglishO</title>
     <link rel="stylesheet" href="~/src/styles/global.css" />
 </head>
 <body class="flex-col min-h-screen">
@@ -20,42 +20,23 @@
                     <span>EnglishO</span>
                 </a>
                 <h2 style="font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.03em;">Welcome Back!</h2>
-                <p class="text-muted">Log in to continue your learning journey.</p>
+                <p class="text-muted">Enter the email you used for your profile on this browser.</p>
             </div>
 
             <form id="authForm" class="flex-col gap-md text-left w-full">
                 <div class="input-group">
-                    <label class="input-label">Email Address</label>
-                    <input class="input-field" type="email" placeholder="Enter your email" required />
+                    <label class="input-label" for="profile-email">Email Address</label>
+                    <input class="input-field" id="profile-email" type="email" autocomplete="email" placeholder="Enter your email" required />
                 </div>
                 
-                <div class="input-group" style="position: relative;">
-                    <div class="flex justify-between items-center mb-xs">
-                        <label class="input-label" style="margin-bottom: 0;">Password</label>
-                        <a href="#" class="text-primary text-sm font-600" style="text-decoration: none;">Forgot Password?</a>
-                    </div>
-                    <input class="input-field" type="password" placeholder="Enter your password" required />
-                </div>
 
                 <div class="w-full mt-sm">
-                    <button type="submit" class="btn btn-primary w-full" style="border-radius: var(--radius-full); padding: 1rem;">Sign In</button>
+                    <button type="submit" class="btn btn-primary w-full" style="border-radius: var(--radius-full); padding: 1rem;">Open Profile</button>
                 </div>
             </form>
 
-            <div style="display: flex; align-items: center; text-align: center; margin: 2rem 0;">
-                <hr style="flex-grow: 1; border: none; border-top: 1px solid var(--clr-border);">
-                <span class="text-muted" style="padding: 0 1rem; font-size: 0.9rem;">or continue with</span>
-                <hr style="flex-grow: 1; border: none; border-top: 1px solid var(--clr-border);">
-            </div>
-
-            <div class="flex justify-center mb-xl">
-                <button class="btn btn-outline" style="border-radius: 50%; width: 50px; height: 50px; padding: 0;">
-                    <img src="~/src/assets/icons/gmail.svg" alt="Google" style="width: 20px;" onerror="this.src='~/src/assets/images/gmail-logo.png'">
-                </button>
-            </div>
-
-            <div class="text-center">
-                <p class="text-muted">Don't have an account? <a href="~/src/pages/auth/sign-up.html" class="text-primary font-600" style="text-decoration: none;">Sign Up</a></p>
+            <div class="text-center mt-lg">
+                <p class="text-muted">New to this browser? <a href="~/src/pages/auth/sign-up.html" class="text-primary font-600" style="text-decoration: none;">Create Profile</a></p>
                 <div class="mt-md">
                     <a href="~/src/pages/core/dictionary.html" class="text-muted text-sm" style="text-decoration: underline;">Skip for now</a>
                 </div>
@@ -72,11 +53,11 @@
         import { SessionManager } from '~/src/scripts/services/SessionManager.js';
         document.getElementById('authForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = e.target.querySelector('input[type="email"]').value;
+            const email = document.getElementById('profile-email').value.trim();
             const name = email.split('@')[0];
             const userData = { name, role: 'Parent', email };
             SessionManager.loginUser(userData);
-            // Fix #7: Route by role — parents go to dashboard, children go to flashcards
+
             window.location.href = '../features/dashboard.html';
         });
     </script>

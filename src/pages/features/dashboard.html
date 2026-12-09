@@ -128,7 +128,7 @@
     <main class="container flex-1 py-xl animate-fade-up">
         
         <h1 id="welcome-message" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Welcome back!</h1>
-        <p class="text-muted">Here is your learning progress for this week.</p>
+        <p class="text-muted">Track your lessons and learning activity.</p>
 
         <div class="dashboard-grid">
             <!-- Left Column -->
@@ -153,23 +153,7 @@
                 <div class="heatmap-container">
                     <h3 style="margin-bottom: 0.5rem;">Learning Activity</h3>
                     <p class="text-muted" style="font-size: 0.9rem;">Your daily XP earned over the last week.</p>
-                    <div class="heatmap-grid">
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Mon</div>
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Tue</div>
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Wed</div>
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Thu</div>
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Fri</div>
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Sat</div>
-                        <div class="text-center text-muted" style="font-size: 0.8rem; font-weight: 600;">Sun</div>
-                        
-                        <div class="heat-cell heat-3"></div>
-                        <div class="heat-cell heat-1"></div>
-                        <div class="heat-cell heat-4"></div>
-                        <div class="heat-cell heat-2"></div>
-                        <div class="heat-cell"></div>
-                        <div class="heat-cell heat-1"></div>
-                        <div class="heat-cell heat-3"></div>
-                    </div>
+                    <div class="heatmap-grid" id="activity-grid"></div>
                 </div>
             </div>
 
@@ -180,8 +164,8 @@
                     <div class="circular-progress" id="goal-progress">
                         <span class="progress-value" id="goal-value">0%</span>
                     </div>
-                    <p class="text-muted" style="margin-top: 1.5rem; font-weight: 500;">You're almost there! Complete 1 more lesson to reach your goal.</p>
-                    <a href="~/src/pages/features/quizz/quiz.html" class="btn btn-primary w-full mt-lg">Continue Learning</a>
+                    <p class="text-muted" style="margin-top: 1.5rem; font-weight: 500;"><span id="lesson-count">0 lessons completed in the last 7 days</span></p>
+                    <a href="~/src/pages/features/lesson.html" id="continue-learning" class="btn btn-primary w-full mt-lg">Continue Learning</a>
                 </div>
             </div>
         </div>
@@ -190,25 +174,7 @@
 
 <script type="module" src="~/src/scripts/components/Navbar.js"></script>
     <script type="module" src="~/src/scripts/components/Footer.js"></script>
-    <script type="module">
-        import { SessionManager } from '~/src/scripts/services/SessionManager.js';
-        import { GamificationService } from '~/src/scripts/services/GamificationService.js';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const user = SessionManager.getUser();
-            if (user) {
-                document.getElementById('welcome-message').innerText = `Welcome back, ${user.name}!`;
-            }
-
-            const stats = GamificationService.getStats();
-            document.getElementById('xp-value').innerText = stats.xp.toLocaleString();
-            document.getElementById('streak-value').innerText = stats.streak.toLocaleString();
-            
-            const goalPercentage = Math.min(100, (stats.completedLessons % 5) * 20);
-            document.getElementById('goal-value').innerText = `${goalPercentage}%`;
-            document.getElementById('goal-progress').style.background = `conic-gradient(var(--clr-primary) ${goalPercentage}%, var(--clr-border) 0)`;
-        });
-    </script>
+    <script type="module" src="~/src/scripts/pages/dashboard.js"></script>
 </body>
 </html>
 
