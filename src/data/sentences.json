@@ -1,0 +1,32 @@
+[
+    {
+        "id": "statements",
+        "title": "Everyday statements",
+        "puzzles": [
+            { "prompt": "Say what the cat drinks.", "answers": ["The cat drinks milk."] },
+            { "prompt": "Say what we bring to school.", "answers": ["We bring books to school.", "To school we bring books."] },
+            { "prompt": "Say where the keys are.", "answers": ["The keys are on the table.", "On the table are the keys."] },
+            { "prompt": "Say what Maya reads at night.", "answers": ["Maya reads a book at night.", "At night Maya reads a book."] }
+        ]
+    },
+    {
+        "id": "questions",
+        "title": "Asking questions",
+        "puzzles": [
+            { "prompt": "Ask where the bus stops.", "answers": ["Where does the bus stop?"] },
+            { "prompt": "Ask whether you can sit here.", "answers": ["Can I sit here?"] },
+            { "prompt": "Ask when the shop opens.", "answers": ["When does the shop open?"] },
+            { "prompt": "Ask who has the keys.", "answers": ["Who has the keys?"] }
+        ]
+    },
+    {
+        "id": "details",
+        "title": "Adding time and place",
+        "puzzles": [
+            { "prompt": "Say when we usually eat lunch.", "answers": ["We usually eat lunch at noon.", "At noon we usually eat lunch.", "Usually we eat lunch at noon.", "We eat lunch at noon usually."] },
+            { "prompt": "Say when the train leaves.", "answers": ["The train leaves early on Sunday.", "On Sunday the train leaves early.", "The train leaves on Sunday early."] },
+            { "prompt": "Say where Ben left his bag after school.", "answers": ["Ben left his bag by the door after school.", "After school Ben left his bag by the door.", "Ben left his bag after school by the door."] },
+            { "prompt": "Say where we met before lunch.", "answers": ["We met at the library before lunch.", "Before lunch we met at the library.", "We met before lunch at the library."] }
+        ]
+    }
+]
