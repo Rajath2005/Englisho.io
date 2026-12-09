@@ -1,0 +1,212 @@
+[
+  {
+    "id": "missing-lantern",
+    "title": "The Missing Lantern",
+    "summary": "Follow the first clue through the market or along the docks.",
+    "intro": "At dusk, Mira finds an empty hook where the harbor lantern should hang. Without its light, the evening ferry will struggle to find the landing. A note on the hook says, “Follow the keeper’s trail before the tide comes in.”",
+    "word": { "word": "keeper", "definition": "A person who looks after a place or thing.", "partOfSpeech": "noun", "example": "The lighthouse keeper checks the lamp before sunset." },
+    "routes": [
+      {
+        "id": "market",
+        "label": "Ask around the market",
+        "description": "Follow the smell of bread and look for someone who saw the keeper.",
+        "clue": "The baker saw the keeper head east with an empty lantern case.",
+        "questions": [
+          {
+            "scene": "The baker is stacking trays outside her shop. “I saw the keeper go east,” she says. “He carried the case for the lantern, but the case was empty.”",
+            "prompt": "Which detail tells Mira the lantern was somewhere else?",
+            "choices": ["The baker was outside.", "The keeper walked east.", "The case was empty."],
+            "correct": 2,
+            "explanation": "The empty case tells Mira that the keeper wasn’t carrying the lantern inside it."
+          },
+          {
+            "scene": "The baker points toward a sign with an arrow. “The east path is beside the bakery. Turn left when you reach the blue gate.”",
+            "prompt": "Complete the instruction. The east path is ____ the bakery.",
+            "choices": ["under", "beside", "inside"],
+            "correct": 1,
+            "explanation": "Beside means next to. The path runs next to the bakery."
+          }
+        ]
+      },
+      {
+        "id": "docks",
+        "label": "Search along the docks",
+        "description": "Ask the ferry crew and look for signs the keeper passed this way.",
+        "clue": "The ferry crew found the keeper’s empty lantern case beside the east gate.",
+        "questions": [
+          {
+            "scene": "A deckhand holds up an empty lantern case. “I found this beside the east gate,” he says. “The keeper’s name is scratched on the handle.”",
+            "prompt": "How does the deckhand know whose case it is?",
+            "choices": ["The keeper’s name is on the handle.", "The case is wet.", "It was beside a gate."],
+            "correct": 0,
+            "explanation": "The name identifies the owner. The place where the case was found only tells Mira where to look next."
+          },
+          {
+            "scene": "The tide will be high later, so the crew ties an extra rope to the ferry. Mira can see the east gate from the end of the dock.",
+            "prompt": "Why does the crew add another rope?",
+            "choices": ["To show Mira the east gate.", "To help hold the ferry in place as the water rises.", "To carry the lantern case."],
+            "correct": 1,
+            "explanation": "The rope secures the ferry. The crew adds it because the tide will raise the water."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "scene": "At the east gate, Mira finds a paper arrow pinned to the fence. Under the arrow are the words “Boathouse first, then the lighthouse.”",
+        "prompt": "Which place should Mira visit first?",
+        "choices": ["The lighthouse.", "The market.", "The boathouse."],
+        "correct": 2,
+        "explanation": "First gives the order directly. The lighthouse comes after the boathouse."
+      },
+      {
+        "scene": "Mira writes down the directions because the wind is already tugging at the paper. She slips her copy into her pocket before opening the gate.",
+        "prompt": "Why does Mira make a copy?",
+        "choices": ["So she can keep the directions if the paper blows away.", "So she can read them to the ferry passengers.", "So she can close the east gate."],
+        "correct": 0,
+        "explanation": "The wind might carry off the original. Copying the directions lets Mira take them with her."
+      }
+    ],
+    "ending": "The east gate opens. Mira follows the arrow toward the old boathouse."
+  },
+  {
+    "id": "rising-tide",
+    "title": "The Rising Tide",
+    "summary": "Read the tide warning and reach the lighthouse by one of two routes.",
+    "intro": "Inside the boathouse, Mira finds the lantern on a bench. Someone has left it here to cool. A tide chart on the wall shows that the lower path will soon be underwater. Mira wraps the lantern in a cloth and studies the map.",
+    "word": { "word": "tide", "definition": "The regular rise and fall of the sea.", "partOfSpeech": "noun", "example": "The rising tide covered the lowest step." },
+    "routes": [
+      {
+        "id": "steps",
+        "label": "Take the stone steps",
+        "description": "Climb above the water and follow the signs along the headland.",
+        "clue": "The handrail ends at the upper path, which stays above the water.",
+        "questions": [
+          {
+            "scene": "The stairs are marked “High path.” From the first landing, Mira can see waves covering the route below.",
+            "prompt": "What shows that the high path is the safer route?",
+            "choices": ["The stairs have a sign.", "Waves are covering the route below.", "Mira is carrying a lantern."],
+            "correct": 1,
+            "explanation": "The waves are evidence of a flooded route. The high path keeps Mira above that water."
+          },
+          {
+            "scene": "Mira holds the handrail while she climbs. At the point where the rail ends, a small arrow points right.",
+            "prompt": "When should Mira turn right?",
+            "choices": ["Before climbing the stairs.", "While she is still holding the rail.", "When she reaches the end of the rail."],
+            "correct": 2,
+            "explanation": "At the point where the rail ends tells Mira when and where to turn."
+          }
+        ]
+      },
+      {
+        "id": "yard",
+        "label": "Cross the repair yard",
+        "description": "Follow the dry walkway through the boat repair yard.",
+        "clue": "The repair crew’s raised walkway stays dry when the lower yard floods.",
+        "questions": [
+          {
+            "scene": "The repair crew has placed boards above the wet ground. One worker says, “Keep to the raised walkway until you reach the red shed.”",
+            "prompt": "What does raised tell Mira about the walkway?",
+            "choices": ["It is higher than the ground around it.", "It is painted bright red.", "It is part of a boat."],
+            "correct": 0,
+            "explanation": "Raised means lifted or higher. The boards keep feet above the wet ground."
+          },
+          {
+            "scene": "A fork in the walkway leads to two sheds. The shed straight ahead is green. The red shed is on the left.",
+            "prompt": "Which way should Mira go to follow the worker’s instructions?",
+            "choices": ["Straight ahead to the green shed.", "Left toward the red shed.", "Back to the boathouse."],
+            "correct": 1,
+            "explanation": "The worker told her to go to the red shed, and the red shed is on the left."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "scene": "From higher ground, Mira can see the evening ferry turning toward the harbor. Its windows are bright, but the landing is already in shadow.",
+        "prompt": "Why is it important to get the lantern working soon?",
+        "choices": ["The ferry is approaching a landing that is hard to see.", "The windows on the ferry have broken.", "The lantern needs to cool again."],
+        "correct": 0,
+        "explanation": "The ferry is close and the landing is dark. The lantern will help the crew find it."
+      },
+      {
+        "scene": "At the lighthouse door, Mira keeps the lantern wrapped while she climbs the last steps. The cloth keeps her hands from slipping on the smooth case.",
+        "prompt": "What is the cloth used for here?",
+        "choices": ["To mark the route down the steps.", "To keep a firm hold on the lantern.", "To cover the lighthouse window."],
+        "correct": 1,
+        "explanation": "The passage says the cloth keeps her hands from slipping. It makes the case easier to grip."
+      }
+    ],
+    "ending": "Mira brings the lantern to the lighthouse door. The harbor keeper is waiting for her."
+  },
+  {
+    "id": "harbor-light",
+    "title": "Light the Harbor",
+    "summary": "Choose a way to test the lantern and send the ferry its signal.",
+    "intro": "The keeper opens the lighthouse door. “I moved the lantern to let it cool, but the tide cut off my way back,” he says. “Now we need to test it before we put it on the landing.”",
+    "word": { "word": "signal", "definition": "A sign, sound, or action used to send a message.", "partOfSpeech": "noun", "example": "The steady light was a signal that the ferry could dock." },
+    "routes": [
+      {
+        "id": "workbench",
+        "label": "Check it at the workbench",
+        "description": "Inspect the lantern with the keeper before it goes outside.",
+        "clue": "The keeper fixes the loose catch and the lantern door stays shut.",
+        "questions": [
+          {
+            "scene": "On the workbench, Mira notices that the little door on the lantern swings open by itself. The keeper tightens the catch until the door stays shut.",
+            "prompt": "What did the keeper fix?",
+            "choices": ["The handle of the lantern.", "The catch that keeps its door shut.", "The window of the lighthouse."],
+            "correct": 1,
+            "explanation": "The catch is the part that holds the door shut. Tightening it stops the door from swinging open."
+          },
+          {
+            "scene": "The keeper asks Mira to observe the flame. It stands upright and does not go out when the lantern is moved.",
+            "prompt": "What does observe mean in the keeper’s instruction?",
+            "choices": ["Look at carefully.", "Take apart.", "Carry outside."],
+            "correct": 0,
+            "explanation": "To observe is to watch carefully. Mira is checking whether the flame stays lit."
+          }
+        ]
+      },
+      {
+        "id": "shelter",
+        "label": "Test it by the sheltered door",
+        "description": "Watch the flame near the doorway before carrying it into the wind.",
+        "clue": "The lantern flame stays lit when the wind is blocked by the doorway.",
+        "questions": [
+          {
+            "scene": "A wall blocks the wind beside the doorway. The keeper calls it a sheltered spot. Mira lights the lantern there and the flame stays steady.",
+            "prompt": "What makes the spot sheltered?",
+            "choices": ["A wall protects it from the wind.", "It is the highest place in town.", "It is farther from the ferry."],
+            "correct": 0,
+            "explanation": "A sheltered place is protected. Here the wall shields the doorway from the wind."
+          },
+          {
+            "scene": "Mira steps out from behind the wall. A gust makes the flame flicker, so she closes the little door on the lantern.",
+            "prompt": "What does Mira try to prevent by closing the door?",
+            "choices": ["The ferry seeing the light.", "The wind blowing out the flame.", "The keeper following her."],
+            "correct": 1,
+            "explanation": "The wind made the flame flicker. Closing the lantern door helps protect it."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "scene": "The keeper explains the harbor rule: one steady light tells the ferry to approach. Two short flashes tell it to wait.",
+        "prompt": "What should Mira show if the landing is ready?",
+        "choices": ["Two short flashes.", "No light.", "One steady light."],
+        "correct": 2,
+        "explanation": "The rule links one steady light with permission to approach. The flashes mean wait."
+      },
+      {
+        "scene": "Mira hangs the lit lantern on its hook. The ferry turns toward the steady light and slows beside the landing.",
+        "prompt": "What tells Mira the signal worked?",
+        "choices": ["The ferry turns toward the light and slows down.", "The lantern was wrapped in a cloth.", "The keeper opens the lighthouse door."],
+        "correct": 0,
+        "explanation": "The ferry crew changes direction toward the marked landing. Its movement shows that the crew saw and understood the signal."
+      }
+    ],
+    "ending": "The ferry reaches the landing safely. From the end of the dock, Mira watches the lantern glow across the harbor."
+  }
+]

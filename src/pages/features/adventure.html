@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Follow Mira through a three-chapter English reading adventure in a coastal harbor.">
+    <title>The Lantern at Low Tide - EnglishO Adventures</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
+    <link rel="stylesheet" href="~/src/styles/adventure.css">
+</head>
+<body class="flex-col min-h-screen">
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl adventure">
+        <section class="adventure-cover" aria-labelledby="adventure-title" id="adventure-cover">
+            <img src="~/src/assets/images/adventure/harbor.webp" alt="" width="1440" height="960" fetchpriority="high">
+            <div class="adventure-cover-copy">
+                <p class="adventure-kicker">EnglishO Adventures</p>
+                <h1 id="adventure-title" tabindex="-1">The Lantern<br>at Low Tide</h1>
+                <p>A lantern has vanished from the landing. Follow Mira across the harbor and read the clues before the ferry arrives.</p>
+                <button type="button" class="btn adventure-primary" id="adventure-resume" hidden></button>
+            </div>
+        </section>
+
+        <section id="adventure-map" aria-labelledby="adventure-map-title">
+            <div class="adventure-map-heading">
+                <div>
+                    <h2 id="adventure-map-title" tabindex="-1">Chapter map</h2>
+                    <p id="adventure-map-status" class="text-muted"></p>
+                </div>
+                <progress id="adventure-map-progress" aria-label="Chapters completed" value="0" max="3"></progress>
+            </div>
+            <ol id="adventure-chapters" class="adventure-chapters"></ol>
+        </section>
+
+        <section id="adventure-play" class="adventure-play" aria-labelledby="adventure-step-title" hidden>
+            <button type="button" id="adventure-back" class="btn btn-outline adventure-back">← Chapter map</button>
+            <div class="adventure-play-grid">
+                <article class="adventure-paper">
+                    <div class="adventure-step-meta">
+                        <p id="adventure-progress-label" class="adventure-kicker"></p>
+                        <progress id="adventure-progress" aria-labelledby="adventure-progress-label" value="0" max="4" hidden></progress>
+                    </div>
+                    <h2 id="adventure-step-title" tabindex="-1"></h2>
+                    <p id="adventure-scene" class="adventure-scene"></p>
+                    <div class="adventure-options" id="adventure-options" role="group" aria-labelledby="adventure-step-title"></div>
+                    <p id="adventure-feedback" role="status" class="adventure-feedback"></p>
+                    <button type="button" class="btn adventure-primary" id="adventure-continue" hidden>Continue</button>
+                    <div id="adventure-results" hidden>
+                        <ol id="adventure-breakdown" class="adventure-breakdown"></ol>
+                        <div class="adventure-result-actions">
+                            <button type="button" class="btn adventure-primary" id="adventure-next" hidden></button>
+                            <button type="button" class="btn btn-outline" id="adventure-replay">Play this chapter again</button>
+                        </div>
+                    </div>
+                </article>
+                <aside class="adventure-log" aria-label="Expedition log">
+                    <img id="adventure-log-image" alt="" width="720" height="480">
+                    <div class="adventure-log-copy">
+                        <h3>Expedition log</h3>
+                        <p id="adventure-log-route"></p>
+                        <p id="adventure-log-clue"></p>
+                        <div id="adventure-word" class="adventure-word" hidden>
+                            <h4 id="adventure-word-title"></h4>
+                            <p id="adventure-word-definition"></p>
+                            <button type="button" class="btn btn-outline" id="adventure-save-word">Save to Wordbook</button>
+                            <p id="adventure-word-status" role="status"></p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <p id="adventure-status" class="adventure-status" role="status"></p>
+
+        <template id="adventure-chapter-card">
+            <li class="adventure-chapter">
+                <img alt="" width="720" height="480" loading="lazy">
+                <div class="adventure-chapter-copy">
+                    <p data-chapter-label class="adventure-kicker"></p>
+                    <h3></h3>
+                    <p data-summary></p>
+                    <p data-chapter-status class="adventure-chapter-status"></p>
+                    <button type="button" class="btn btn-outline"></button>
+                </div>
+            </li>
+        </template>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/pages/adventure.js"></script>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
+    <script type="module" src="~/src/scripts/components/Footer.js"></script>
+</body>
+</html>
