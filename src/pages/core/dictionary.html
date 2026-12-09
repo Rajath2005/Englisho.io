@@ -207,22 +207,6 @@
     <englisho-footer></englisho-footer>
 
     <script type="module" src="~/src/scripts/pages/dictionary.js"></script>
-    <script>
-        // Visual enhancement: animate search bar to top when searching
-        const inputEl = document.getElementById('input');
-        const containerEl = document.querySelector('.ai-search-container');
-        
-        inputEl.addEventListener('keyup', (e) => {
-            if (e.key === 'Enter' && inputEl.value.trim() !== '') {
-                containerEl.style.marginTop = '2rem';
-                containerEl.querySelector('h1').style.display = 'none';
-                containerEl.querySelector('p.text-muted').style.display = 'none';
-                document.getElementById('info-text').style.display = 'none';
-                // Show history panel after first search
-                document.getElementById('history-panel').style.display = 'block';
-            }
-        });
-    </script>
     <script type="module" src="~/src/scripts/components/Navbar.js"></script>
     <script type="module" src="~/src/scripts/components/Footer.js"></script>
 </body>
