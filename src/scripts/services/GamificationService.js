@@ -65,15 +65,26 @@ export const GamificationService = {
         return this.getStats();
     },
 
-    completeLesson(id, score, total) {
+    completeLesson(id, score, total, missed) {
         const key = storageKey();
         const stats = readStats(key);
         const previous = stats.lessons[id];
         const earned = previous ? 0 : score * 5;
         const improved = !previous || score > previous.score;
-        if (improved) stats.lessons[id] = { score, total };
+        const best = improved ? score : previous.score;
+        stats.lessons[id] = { score: best, total, missed };
         recordActivity(stats, earned, !previous);
         localStorage.setItem(key, JSON.stringify(stats));
-        return { earned, best: stats.lessons[id].score };
+        return { earned, best };
+    },
+
+    saveReview(id, mastered) {
+        const key = storageKey();
+        const stats = readStats(key);
+        const result = stats.lessons[id];
+        if (!result?.missed?.length) return;
+        result.missed = result.missed.filter(letter => !mastered.includes(letter));
+        recordActivity(stats, 0);
+        localStorage.setItem(key, JSON.stringify(stats));
     }
 };

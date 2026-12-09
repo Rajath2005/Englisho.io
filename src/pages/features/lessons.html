@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson Library - EnglishO</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
+    <style>
+        .lesson-library { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-md); padding: 0; list-style: none; }
+        .lesson-links [hidden] { display: none; }
+        .lesson-links { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+    </style>
+</head>
+<body class="flex-col min-h-screen">
+    <div class="mesh-bg"></div>
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl">
+        <h1 class="mb-sm">Alphabet lessons</h1>
+        <p id="library-progress" class="text-muted mb-lg"></p>
+        <ul class="lesson-library" id="lesson-library"></ul>
+        <template id="lesson-card">
+            <li class="card p-lg">
+                <h2 class="mb-sm"></h2>
+                <p class="text-muted mb-sm" data-words></p>
+                <p class="mb-md" data-result></p>
+                <div class="lesson-links">
+                    <a class="btn btn-primary" href="~/src/pages/features/lesson.html" data-open></a>
+                    <a class="btn btn-outline" href="~/src/pages/features/lesson.html" data-review hidden>Review missed words</a>
+                </div>
+            </li>
+        </template>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/pages/lessons.js"></script>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
+    <script type="module" src="~/src/scripts/components/Footer.js"></script>
+</body>
+</html>
