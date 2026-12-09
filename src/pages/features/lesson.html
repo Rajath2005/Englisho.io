@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alphabet Lessons - EnglishO</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
+    <style>
+        .lesson-panel { max-width: 620px; margin-inline: auto; }
+        .lesson-image { display: block; width: min(240px, 100%); aspect-ratio: 1; object-fit: contain; margin: 1rem auto; }
+        .lesson-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .75rem; }
+        .lesson-options button[aria-pressed="true"] { border-color: var(--clr-primary); background: var(--clr-primary-light); }
+        .lesson-panel [hidden] { display: none; }
+    </style>
+</head>
+<body class="flex-col min-h-screen">
+    <div class="mesh-bg"></div>
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl">
+        <section class="card p-xl lesson-panel text-center">
+            <p id="lesson-step" class="text-muted"></p>
+            <h1 id="lesson-title" tabindex="-1"></h1>
+            <img id="lesson-image" class="lesson-image" alt="" hidden>
+            <button id="lesson-listen" class="btn btn-outline mb-md" type="button" hidden>Listen</button>
+            <div id="lesson-options" class="lesson-options my-md" role="group" aria-label="Answer choices" hidden></div>
+            <p id="lesson-feedback" class="my-md" role="status"></p>
+            <button id="lesson-action" class="btn btn-primary" type="button"></button>
+            <a class="btn btn-outline" href="~/src/pages/features/dashboard.html">Dashboard</a>
+        </section>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/pages/lesson.js"></script>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
+    <script type="module" src="~/src/scripts/components/Footer.js"></script>
+</body>
+</html>
