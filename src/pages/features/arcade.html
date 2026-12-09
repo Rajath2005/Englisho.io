@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Word Arcade - EnglishO</title>
+    <link rel="stylesheet" href="~/src/styles/global.css">
+    <style>
+        .arcade { max-width: 760px; margin-inline: auto; }
+        .arcade-header {
+            background: linear-gradient(130deg, #21154c, #572452);
+            color: #fff;
+            padding: clamp(1.25rem, 5vw, 2.5rem);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        .arcade-header h1 { color: inherit; margin-bottom: .5rem; }
+        .arcade-board { border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding: clamp(1rem, 4vw, 2rem); }
+        .arcade-board [hidden] { display: none; }
+        .arcade-progress { display: block; width: 100%; accent-color: #7449c9; margin-block: .6rem 1.25rem; }
+        .arcade-picture { display: block; height: 148px; width: 148px; object-fit: contain; margin: .75rem auto; border-radius: var(--radius-md); }
+        .arcade-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-block: 1rem; }
+        .arcade-choice { min-height: 52px; white-space: normal; overflow-wrap: anywhere; }
+        .arcade-choice[data-result="correct"] { color: #12603b; background: #e3f6ea; border-color: #22834f; opacity: 1; }
+        .arcade-choice[data-result="wrong"] { color: #982844; background: #fce9ef; border-color: #ad3955; opacity: 1; }
+        .arcade-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+    </style>
+</head>
+<body class="flex-col min-h-screen">
+    <div class="mesh-bg"></div>
+    <englisho-navbar></englisho-navbar>
+    <main class="container flex-1 py-xl">
+        <div class="arcade">
+            <header class="arcade-header">
+                <h1>Word Arcade</h1>
+                <p>Six puzzles to solve at your own pace. A new set arrives each day.</p>
+            </header>
+            <section class="card arcade-board" aria-labelledby="arcade-title">
+                <p id="arcade-progress-label">Daily challenge</p>
+                <progress class="arcade-progress" id="arcade-progress" aria-labelledby="arcade-progress-label" value="0" max="6"></progress>
+                <h2 id="arcade-title" tabindex="-1">Ready to play?</h2>
+                <p id="arcade-score" class="text-muted mt-sm"></p>
+                <img id="arcade-picture" class="arcade-picture" alt="" hidden>
+                <p id="arcade-clue" class="mt-md" hidden></p>
+                <div id="arcade-choices" class="arcade-choices" role="group" aria-label="Answers" hidden></div>
+                <p id="arcade-feedback" class="my-md" role="status"></p>
+                <div class="arcade-actions">
+                    <button id="arcade-next" class="btn btn-primary" type="button">Start challenge</button>
+                    <a class="btn btn-outline" href="~/src/pages/features/lessons.html">Lesson library</a>
+                    <a class="btn btn-outline" href="~/src/pages/features/dashboard.html">Dashboard</a>
+                </div>
+            </section>
+        </div>
+    </main>
+    <englisho-footer></englisho-footer>
+    <script type="module" src="~/src/scripts/pages/arcade.js"></script>
+    <script type="module" src="~/src/scripts/components/Navbar.js"></script>
+    <script type="module" src="~/src/scripts/components/Footer.js"></script>
+</body>
+</html>

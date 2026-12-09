@@ -9,7 +9,7 @@ function storageKey() {
     return 'englisho_stats:' + JSON.stringify(identity);
 }
 
-function dateKey(daysAgo = 0) {
+export function dateKey(daysAgo = 0) {
     const date = new Date();
     date.setDate(date.getDate() - daysAgo);
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -26,10 +26,9 @@ function readStats(key) {
     }
 }
 
-function recordActivity(stats, xp, lesson = false) {
-    const today = dateKey();
+function recordActivity(stats, xp, lesson = false, today = dateKey()) {
     const activity = stats.activity[today] ?? { xp: 0, lessons: 0 };
-    stats.activity[today] = { xp: activity.xp + xp, lessons: activity.lessons + Number(lesson) };
+    stats.activity[today] = { ...activity, xp: activity.xp + xp, lessons: activity.lessons + Number(lesson) };
     stats.xp += xp;
 }
 
@@ -76,6 +75,18 @@ export const GamificationService = {
         recordActivity(stats, earned, !previous);
         localStorage.setItem(key, JSON.stringify(stats));
         return { earned, best };
+    },
+
+    completeArcade(day, score) {
+        const key = storageKey();
+        const stats = readStats(key);
+        const previous = stats.activity[day]?.arcadeBest ?? 0;
+        const best = Math.max(previous, score);
+        const earned = (best - previous) * 5;
+        recordActivity(stats, earned, false, day);
+        stats.activity[day].arcadeBest = best;
+        localStorage.setItem(key, JSON.stringify(stats));
+        return { best, earned };
     },
 
     saveReview(id, mastered) {
